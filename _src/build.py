@@ -380,7 +380,9 @@ def render(src):
         body = body.replace("{{faq}}", block) if "{{faq}}" in body else body + "\n" + block
     image = abs_url(meta.get("image", SITE["image"]))
     robots = meta.get("robots", "index,follow,max-image-preview:large,max-snippet:-1")
-    preload = "".join(f'\n<link rel="preload" as="image" href="{p}" fetchpriority="high">' for p in meta.get("preload", []))
+    preload = "".join(
+        f'\n<link rel="preload" as="image" href="{p.split("|")[0]}" fetchpriority="high"' + (f' media="{p.split("|")[1]}"' if "|" in p else "") + ">"
+        for p in meta.get("preload", []))
     ld_json = json.dumps(ld, ensure_ascii=False, separators=(",", ":"))
     return f"""<!DOCTYPE html>
 <html lang="fr">
