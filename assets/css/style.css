@@ -223,9 +223,17 @@ details p{padding:0 20px 18px;margin:0;color:var(--ink-soft)}
 .ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}@media (max-width:980px){.ba-grid{grid-template-columns:1fr 1fr}}@media (max-width:600px){.ba-grid{grid-template-columns:1fr}}
 .ba{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .dark .ba{background:#17241a;border-color:#ffffff1a}
-.ba-pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
-.ba-pair div{position:relative;aspect-ratio:3/4;overflow:hidden}
+.ba-pair{position:relative;aspect-ratio:4/5;overflow:hidden;background:#101a13;touch-action:pan-y}
+.ba-pair>div{position:absolute;inset:0}
 .ba-pair img{width:100%;height:100%;object-fit:cover}
+.ba-after{clip-path:inset(0 0 0 var(--pos))}
+.ba .ba-after .tag{left:auto;right:10px}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:#fff;z-index:2;pointer-events:none;box-shadow:0 0 12px #0008}
+.ba-handle::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#fff;color:#101a13;font-weight:800;display:grid;place-items:center;font-size:16px;letter-spacing:2px;box-shadow:0 4px 14px #0006}
+.ba-range:focus-visible+.ba-handle::after{outline:3px solid var(--lime);outline-offset:2px}
+.ba figcaption small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:2px}
+.dark .ba figcaption small{color:#b9c4b5}
 .ba .tag{position:absolute;top:10px;left:10px;z-index:1;background:#101a13d9;color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:20px}
 .ba .tag.after{background:var(--lime);color:var(--lime-ink)}
 .ba figcaption{padding:14px 18px;font-weight:650}
@@ -249,3 +257,7 @@ details p{padding:0 20px 18px;margin:0;color:var(--ink-soft)}
 .chips li:has(a){padding:0;border:0;background:none}
 .contact .split{align-items:start}
 .form .form-title{margin:0;color:#18251a}
+
+/* Relief discret de l'accueil */
+.hero{background-attachment:scroll}
+@media (min-width:981px) and (prefers-reduced-motion:no-preference){.hero{background-position:center calc(50% + var(--py,0px))}}

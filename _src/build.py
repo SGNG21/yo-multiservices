@@ -188,8 +188,10 @@ def before_after(cat=None):
     for a, b, title, c in BA_PAIRS:
         if cat and c != cat:
             continue
-        out.append(f'<figure class="ba reveal"><div class="ba-pair"><div><span class="tag">Avant</span>{img(a, "(max-width: 700px) 50vw, 300px")}</div>'
-                   f'<div><span class="tag after">Après</span>{img(b, "(max-width: 700px) 50vw, 300px")}</div></div><figcaption>{escape(title)}</figcaption></figure>')
+        out.append(f'<figure class="ba reveal"><div class="ba-pair" style="--pos:50%"><div class="ba-before"><span class="tag">Avant</span>{img(a, "(max-width: 600px) 100vw, 400px")}</div>'
+                   f'<div class="ba-after"><span class="tag after">Après</span>{img(b, "(max-width: 600px) 100vw, 400px")}</div>'
+                   f'<input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après : {escape(title)}"><span class="ba-handle" aria-hidden="true"></span></div>'
+                   f'<figcaption>{escape(title)} <small>Glissez pour comparer</small></figcaption></figure>')
     return '<div class="ba-grid">' + "\n".join(out) + "</div>" if out else ""
 
 

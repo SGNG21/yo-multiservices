@@ -97,3 +97,19 @@
   });
 })();
 addEventListener('pageshow', function () { document.querySelectorAll('#quote button[type=submit]').forEach(function (b) { b.disabled = false; b.textContent = 'Envoyer ma demande ↗'; }); });
+// Avant / après : curseur à glisser
+document.querySelectorAll('.ba-range').forEach(function (r) {
+  var box = r.parentElement;
+  var set = function () { box.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
+// Relief discret de la photo d'accueil
+(function () {
+  var h = document.querySelector('.hero');
+  if (!h || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var tick = false;
+  addEventListener('scroll', function () {
+    if (tick) return; tick = true;
+    requestAnimationFrame(function () { if (scrollY < innerHeight) h.style.setProperty('--py', Math.round(scrollY * 0.3) + 'px'); tick = false; });
+  }, { passive: true });
+})();
