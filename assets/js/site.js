@@ -110,6 +110,6 @@ document.querySelectorAll('.ba-range').forEach(function (r) {
   var tick = false;
   addEventListener('scroll', function () {
     if (tick) return; tick = true;
-    requestAnimationFrame(function () { if (scrollY < innerHeight) h.style.setProperty('--py', Math.round(scrollY * 0.3) + 'px'); tick = false; });
+    requestAnimationFrame(function () { if (scrollY < innerHeight) h.style.setProperty("--py", Math.round(scrollY * 0.18) + "px"); tick = false; });
   }, { passive: true });
 })();

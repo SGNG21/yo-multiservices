@@ -163,14 +163,25 @@ def img(slug, sizes="(max-width: 700px) 100vw, 50vw", eager=False, alt=None):
 CARD_SIZES = "(max-width: 480px) 100vw, (max-width: 980px) 50vw, 300px"
 
 
+FEATURE_ORDER = ["taille", "elagage", "tonte", "entretien", "nettoyage", "dechets", "debarras", "montage"]
+
+
 def cards(exclude=""):
     out = []
-    for s in SITE["services"]:
-        if s["slug"] == exclude:
-            continue
-        out.append(f'<a class="card reveal" href="{s["slug"]}.html"><div class="ph">{img(CARD_PHOTO[s["slug"]], CARD_SIZES)}</div>'
-                   f'<div class="body"><h3>{escape(s["name"])}</h3><p>{s["short"]}</p><span class="more">Découvrir la prestation</span></div></a>')
-    return '<div class="grid">\n' + "\n".join(out) + "\n</div>"
+    by = {s["slug"]: s for s in SITE["services"]}
+    if exclude:
+        i = FEATURE_ORDER.index(exclude)
+        order = [FEATURE_ORDER[(i + k) % 8] for k in range(1, 5)]
+        sizes, cls = CARD_SIZES, "grid tiles"
+    else:
+        order, cls = FEATURE_ORDER, "grid tiles feature"
+    for n, slug in enumerate(order):
+        s = by[slug]
+        big = not exclude and n in (0, 1, 6, 7)
+        sz = "(max-width: 600px) 100vw, (max-width: 980px) 50vw, 600px" if big else CARD_SIZES
+        out.append(f'<a class="tile reveal{" big" if big else ""}" href="{slug}.html">{img(CARD_PHOTO[slug], sz)}'
+                   f'<span class="tile-body"><span class="tile-n">{FEATURE_ORDER.index(slug) + 1:02d}</span><h3>{escape(s["name"])}</h3><span class="tile-p">{s["short"]}</span></span></a>')
+    return f'<div class="{cls}">\n' + "\n".join(out) + "\n</div>"
 
 
 def gallery(slugs, filters=False):
@@ -219,11 +230,12 @@ def header(path):
     return f"""<a class="skip" href="#contenu">Aller au contenu</a>
 <header id="top">
 <nav class="wrap" aria-label="Navigation principale">
-<a class="brand" href="index.html" title="Yo Multi-Services, accueil"><img class="logo" src="assets/img/logo-header.webp" alt="Yo Multi-Services, paysagiste" width="140" height="70"></a>
+<a class="brand" href="index.html" title="Yo Multi-Services, accueil"><img class="logo" src="assets/img/logo-header.webp" alt="Yo Multi-Services, paysagiste" width="119" height="60"></a>
 <button class="mobile" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">☰</button>
 <div class="links" id="menu">
 {chr(10).join(links)}
-<a class="btn" href="devis.html">Devis gratuit ↗</a>
+<a class="nav-tel" href="{tel_href()}">{SITE["telephone"]}</a>
+<a class="btn" href="devis.html">Devis gratuit</a>
 </div>
 </nav>
 </header>"""
@@ -245,7 +257,7 @@ def quote_form(selected=""):
 <label>Commune (Yonne)<input name="Commune" required autocomplete="address-level2"></label>
 <label>Prestation<select name="Prestation" required><option value="">Sélectionnez une prestation</option>{opts}<option value="Autre demande" data-k="autre">Autre demande</option></select></label>
 <label>Votre projet<textarea name="Projet" required placeholder="Surface, accès, besoins, disponibilités…"></textarea></label>
-<label class="file">Photos du jardin ou du chantier <span>(facultatif, 4 maximum)</span><input type="file" name="Photo" accept="image/*" multiple data-max="4"></label>
+<label class="drop"><input type="file" name="Photo" accept="image/*" multiple data-max="4"><span class="drop-ico" aria-hidden="true">+</span><span><b>Ajouter des photos</b><br><small>Jardin, haie, arbre, pièce à vider… 4 photos maximum, facultatif</small></span></label>
 <div class="previews" aria-live="polite"></div>
 <button type="submit">Envoyer ma demande ↗</button>
 <small>Votre demande et vos photos sont envoyées directement par e-mail à Yo Multi-Services. Les photos sont allégées automatiquement avant l’envoi. Rien n’est conservé sur ce site.</small>
@@ -257,10 +269,15 @@ def contact_section():
 <div class="wrap split">
 <div>
 <div class="eyebrow">Parlons de votre projet</div>
-<h2>Un projet dans l’Yonne ?<br>Contactez-moi.</h2>
-<p>Expliquez votre besoin et votre commune, et recevez un devis gratuit et personnalisé.</p>
+<h2>Un projet dans l’Yonne ?<br><em>Parlons-en.</em></h2>
+<p class="lead">Décrivez votre besoin, ajoutez quelques photos : vous recevez un devis gratuit et personnalisé.</p>
+<ul class="promise">
+<li><b>Devis gratuit</b><span>Sans engagement, établi selon votre terrain et vos accès.</span></li>
+<li><b>Photos acceptées</b><span>Jusqu’à 4 photos jointes à votre demande.</span></li>
+<li><b>Toute l’Yonne (89)</b><span>Auxerre, Sens, Joigny, Migennes, Avallon, Tonnerre…</span></li>
+</ul>
 <p class="big-tel"><a href="{tel_href()}">{SITE["telephone"]}</a></p>
-<a href="mailto:{SITE["email"]}">{SITE["email"]}</a>
+<a class="mail" href="mailto:{SITE["email"]}">{SITE["email"]}</a>
 </div>
 {quote_form()}
 </div>
@@ -269,7 +286,7 @@ def contact_section():
 
 def summary_block(text):
     return f"""<section class="tldr-band" aria-label="En bref">
-<div class="wrap"><p class="tldr"><strong>En bref.</strong> {text}</p></div>
+<div class="wrap"><div class="tldr"><span class="tldr-k">En bref</span><p>{text}</p></div></div>
 </section>"""
 
 
@@ -291,7 +308,7 @@ def footer():
     return f"""<footer class="footer">
 <div class="wrap foot-grid">
 <div>
-<img src="assets/img/logo-header.webp" alt="" width="140" height="70" loading="lazy" class="foot-logo">
+<img src="assets/img/logo-header.webp" alt="" width="119" height="60" loading="lazy" class="foot-logo">
 <p>Paysagiste & multi-services dans l’Yonne (89).<br><i>L’excellence au service de vos espaces verts.</i></p>
 <p><a href="{tel_href()}">{SITE["telephone"]}</a><br><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></p>
 </div>
@@ -341,7 +358,10 @@ def render(src):
         )
         body = body.replace("{{crumbs}}", f'<nav class="crumbs" aria-label="Fil d’Ariane"><ol>{trail}</ol></nav>')
     if meta.get("summary"):
-        body = body.replace("</section>", "</section>\n" + summary_block(meta["summary"]), 1)
+        if "{{summary}}" in body:
+            body = body.replace("{{summary}}", summary_block(meta["summary"]))
+        else:
+            body = body.replace("</section>", "</section>\n" + summary_block(meta["summary"]), 1)
     if meta.get("faq"):
         ld.append(faq_ld(meta["faq"]))
         block = faq_block(meta["faq"], meta.get("faq_title", "Questions fréquentes"))
@@ -376,7 +396,9 @@ def render(src):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#101a13">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">{preload}
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-tight.woff2" crossorigin>{preload}
 <style>{inline_css()}</style>
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{ld_json}</script>
@@ -388,6 +410,7 @@ def render(src):
 {contact_section() if meta.get("footer_cta", True) else ""}
 </main>
 {footer()}
+<nav class="mbar" aria-label="Contact rapide"><a href="{tel_href()}">Appeler</a><a class="btn" href="devis.html">Devis gratuit</a></nav>
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>
