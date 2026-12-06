@@ -45,7 +45,8 @@ def business_ld():
         "description": SITE["description"],
         "url": URL + "/",
         "image": abs_url(SITE["image"]),
-        "logo": URL + "/assets/img/logo.svg",
+        "logo": URL + "/assets/img/logo-badge.png",
+        "slogan": "L'excellence au service de vos espaces verts",
         "areaServed": [{"@type": "AdministrativeArea", "name": "Yonne (89)"}]
         + [{"@type": "City", "name": c} for c in SITE["communes"]],
         "sameAs": [SITE["facebook"]],
@@ -78,6 +79,22 @@ def breadcrumb_ld(crumbs):
     }
 
 
+SERVICES = [
+    ("tonte", "Tonte & débroussaillage"),
+    ("taille", "Taille de haies & arbustes"),
+    ("elagage", "Élagage & abattage"),
+    ("nettoyage", "Nettoyage terrasses & allées"),
+    ("debarras", "Vide maison, garage & grange"),
+    ("montage", "Montage de meubles"),
+    ("entretien", "Entretien des espaces verts"),
+    ("dechets", "Évacuation de déchets verts"),
+]
+
+
+def tel_href():
+    return "tel:+33" + SITE["telephone"].replace(" ", "")[1:]
+
+
 def header(path):
     links = []
     for href, label in NAV:
@@ -85,53 +102,59 @@ def header(path):
         links.append(f'<a href="{href}"{cur}>{label}</a>')
     return f"""<a class="skip" href="#contenu">Aller au contenu</a>
 <header>
-<nav aria-label="Navigation principale">
-<a class="logo" href="index.html" aria-label="Yo Multi Services, accueil"><b>YO.</b> MULTI SERVICES<small>ENTRETIEN &amp; AMÉNAGEMENT · YONNE</small></a>
+<nav class="wrap" aria-label="Navigation principale">
+<a class="brand" href="index.html" aria-label="Yo Multi-Services, accueil"><img class="logo" src="assets/img/logo-badge.png" alt="" width="58" height="58"><span>Yo Multi-Services<small class="tag">Paysagiste · Yonne</small></span></a>
+<button class="mobile" onclick="document.querySelector('.links').classList.toggle('open')" aria-label="Ouvrir le menu">☰</button>
+<div class="links">
 {chr(10).join(links)}
-<a class="btn" href="devis.html">Mon devis ↗</a>
+<a class="btn" href="devis.html">Devis gratuit ↗</a>
+</div>
 </nav>
 </header>"""
 
 
+def quote_form(selected=""):
+    opts = "".join(
+        f'<option value="{k}"{" selected" if k == selected else ""}>{escape(n)}</option>' for k, n in SERVICES
+    )
+    return f"""<form class="form" id="quote">
+<h3>Demande de devis gratuit</h3>
+<label>Nom et prénom<input name="nom" required autocomplete="name"></label>
+<label>Téléphone<input name="tel" type="tel" required autocomplete="tel"></label>
+<label>Adresse e-mail<input name="email" type="email" autocomplete="email"></label>
+<label>Commune (Yonne)<input name="commune" required autocomplete="address-level2"></label>
+<label>Prestation<select name="service" required><option value="">Sélectionnez une prestation</option>{opts}<option value="autre">Autre demande</option></select></label>
+<label>Votre projet<textarea name="message" required placeholder="Surface, accès, besoins, disponibilités…"></textarea></label>
+<button>Préparer ma demande ↗</button>
+<small>Ce formulaire ouvre votre messagerie avec la demande prête à envoyer : ajoutez-y vos photos si besoin. Aucune donnée n’est enregistrée sur le site.</small>
+</form>"""
+
+
+def contact_section():
+    return f"""<section class="section contact" id="contact">
+<div class="wrap split">
+<div>
+<div class="eyebrow">Parlons de votre projet</div>
+<h2>Un projet dans l’Yonne ?<br>Contactez-moi.</h2>
+<p>Expliquez votre besoin et votre commune, et recevez un devis gratuit et personnalisé.</p>
+<h3><a href="{tel_href()}">{SITE["telephone"]}</a></h3>
+<a href="mailto:{SITE["email"]}">{SITE["email"]}</a>
+</div>
+{quote_form()}
+</div>
+</section>"""
+
+
 def footer():
     communes = ", ".join(SITE["communes"][:8])
-    contact = []
-    if SITE.get("telephone"):
-        contact.append(f'<a href="tel:{SITE["telephone"].replace(" ", "")}">{SITE["telephone"]}</a>')
-    if SITE.get("email"):
-        contact.append(f'<a href="mailto:{SITE["email"]}">{SITE["email"]}</a>')
-    return f"""<section class="section dark">
+    return f"""<footer class="footer">
 <div class="wrap">
-<h2>Un projet dans l’Yonne ?</h2>
-<p>Décrivez votre besoin et votre commune : nous revenons vers vous pour en parler.</p>
-<a class="btn" href="devis.html">Préparer ma demande de devis ↗</a>
+<div><b>YO MULTI-SERVICES</b><br>Paysagiste & multi-services dans l’Yonne (89)<br><i>L’excellence au service de vos espaces verts</i><small>{communes}… <a href="zone.html"><u>Secteur d’intervention</u></a></small></div>
+<div><a href="{tel_href()}">{SITE["telephone"]}</a><br><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></div>
+<div><a href="services.html">Prestations</a> · <a href="realisations.html">Réalisations</a><br><a href="faq.html">FAQ</a> · <a href="mentions.html">Mentions légales</a> · <a href="{SITE["facebook"]}" rel="noopener" target="_blank">Facebook ↗</a></div>
 </div>
-</section>
-<footer>
-<div class="wrap grid">
-<div>
-<h2 class="h3">YO. MULTI SERVICES</h2>
-<p>Entretien, petits travaux intérieurs et aménagement extérieur pour les particuliers de l’Yonne (89).</p>
-<p class="muted">Secteur : {communes} et alentours. <a href="zone.html">Voir tout le secteur</a></p>
-</div>
-<div>
-<h2 class="h3">Prestations</h2>
-<a href="nettoyage.html">Nettoyage &amp; entretien</a>
-<a href="interieur.html">Petits travaux intérieurs</a>
-<a href="exterieur.html">Aménagement extérieur</a>
-<a href="faq.html">Questions fréquentes</a>
-</div>
-<div>
-<h2 class="h3">Contact</h2>
-{chr(10).join(contact)}
-<a href="devis.html">Demande de devis</a>
-<a href="{SITE["facebook"]}" rel="noopener" target="_blank">Page Facebook ↗</a>
-<a href="mentions.html">Mentions légales &amp; confidentialité</a>
-</div>
-</div>
-<div class="wrap"><small>© {date.today().year} Yo Multi Services · Yonne (89)</small></div>
-</footer>
-<a class="btn sticky" href="devis.html">Demander un devis</a>"""
+<div class="wrap"><small>© {date.today().year} Yo Multi-Services · Yonne (89)</small></div>
+</footer>"""
 
 
 def render(src):
@@ -143,6 +166,7 @@ def render(src):
     canonical = page_url(path)
     crumbs = [("index.html", "Accueil")] + [tuple(c) for c in meta.get("crumbs", [])]
     ld = [business_ld()] + meta.get("jsonld", [])
+    body = body.replace("{{form}}", quote_form(meta.get("service", "")))
     if len(crumbs) > 1:
         ld.append(breadcrumb_ld(crumbs))
         trail = "".join(
@@ -175,8 +199,8 @@ def render(src):
 <meta property="og:image" content="{image}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#163b2e">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="application/ld+json">
 {ld_json}
@@ -186,8 +210,10 @@ def render(src):
 {header(path)}
 <main id="contenu">
 {body.strip()}
+{contact_section() if meta.get("footer_cta", True) else ""}
 </main>
-{footer() if meta.get("footer_cta", True) else footer().split("</section>", 1)[1].lstrip()}
+{footer()}
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>
 """

@@ -1,9 +1,10 @@
-# Yo Multi Services — site vitrine (Yonne, 89)
+# Yo Multi-Services — site vitrine du paysagiste (Yonne, 89)
 
 Site statique multipage (HTML/CSS/JS, sans framework), optimisé pour le référencement local dans l'Yonne.
 
 ## Pages
-`index`, `services`, `nettoyage`, `interieur`, `exterieur`, `realisations`, `zone`, `apropos`, `faq`, `devis`, `mentions` (noindex), `404` (noindex).
+`index`, `services`, 8 pages de prestation (`tonte`, `taille`, `elagage`, `nettoyage`, `debarras`, `montage`, `entretien`, `dechets`), `realisations`, `zone`, `apropos`, `faq`, `devis`, `mentions` (noindex), `404` (noindex).
+Design, photos et textes repris de la maquette V3/V4 de Geo (`maquette/v3/`) et du flyer officiel (`maquette/flyer-officiel.jpg`).
 Plus `sitemap.xml` et `robots.txt`.
 
 ## Modifier le site
@@ -21,9 +22,10 @@ Les fichiers `.html` à la racine sont **générés** : ne pas les modifier à l
 - Plus de `noindex` (sauf mentions légales et 404).
 
 ## À compléter avant la mise en ligne
-- `_src/site.json` : `url` (domaine définitif), `telephone`, `email`, `ville`, `code_postal`.
+- `_src/site.json` : `url` (domaine définitif), `ville`, `code_postal`.
 - `_src/pages/mentions.html` : champs `[À COMPLÉTER]` (SIRET, adresse, hébergeur…).
-- Remplacer les photos Unsplash par de vraies photos de chantiers (dans `assets/img/`).
-- Valider la liste des prestations et des communes desservies.
+- Remplacer les captures Facebook basse résolution (`assets/img/`) par les photos originales, surtout `haie3.jpg` (fond de l'accueil).
+- Fournir le logo original (le badge du flyer est utilisé en attendant).
+- Valider les communes desservies.
 
 La maquette d'origine (fichier unique) est conservée dans `maquette/`.

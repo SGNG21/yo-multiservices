@@ -1,46 +1,27 @@
 <!---
 {
- "title": "Demande de devis gratuit dans l'Yonne (89) | Yo Multi Services",
- "description": "Demandez un devis pour du nettoyage, des petits travaux ou l'entretien de votre jardin dans l'Yonne (89). Quelques lignes suffisent.",
+ "title": "Devis gratuit jardin et multi-services dans l'Yonne | Yo Multi-Services",
+ "description": "Demandez un devis gratuit pour la tonte, la taille de haies, l'élagage, le nettoyage, le débarras ou le montage de meubles dans l'Yonne (89). 06 13 53 23 08.",
  "priority": "0.8",
+ "footer_cta": false,
  "crumbs": [
   [
    "devis.html",
-   "Demande de devis"
+   "Devis gratuit"
   ]
- ],
- "scripts": [
-  "assets/js/devis.js"
- ],
- "footer_cta": false
+ ]
 }
 --->
-<section class="section page-hero">
-<div class="wrap">
-{{crumbs}}
-<div class="split">
+<section class="section contact">
+<div class="wrap split">
 <div>
-<span class="eyebrow">Devis · Yonne (89)</span>
-<h1>Demande de devis</h1>
-<p class="lead">Décrivez votre besoin et votre commune. Le formulaire prépare votre message : il vous suffit ensuite de nous l’envoyer sur Facebook.</p>
-<ul class="checks"><li>Nettoyage, petits travaux ou jardin</li><li>Une ou plusieurs prestations</li><li>Photos bienvenues</li></ul>
-<p><a class="btn secondary" href="https://www.facebook.com/p/Yo-Multi-Services-61580093918606/" rel="noopener" target="_blank">Ouvrir Facebook ↗</a></p>
+{{crumbs}}
+<div class="eyebrow">Parlons de votre projet</div>
+<h1>Devis gratuit dans l’Yonne</h1>
+<p>Expliquez votre besoin et votre commune : vous recevez un devis personnalisé, gratuit et sans engagement.</p>
+<h3><a href="tel:+33613532308">06 13 53 23 08</a></h3>
+<a href="mailto:yohannmichaut91@gmail.com">yohannmichaut91@gmail.com</a>
 </div>
-<form class="tile pad" id="form">
-<label>Votre nom<input name="nom" autocomplete="name" required></label>
-<label>Commune (Yonne)<input name="ville" autocomplete="address-level2" required></label>
-<label>Prestation<select id="service" name="service"><option value="nettoyage">Nettoyage &amp; entretien</option><option value="interieur">Petits travaux intérieurs</option><option value="exterieur">Aménagement extérieur</option><option value="autre">Autre demande</option></select></label>
-<label>Votre projet<textarea name="projet" rows="4" required></textarea></label>
-<label>Photos (elles restent sur votre appareil : joignez-les dans Facebook)<input accept="image/*" id="photos" multiple type="file"></label>
-<div id="preview" aria-live="polite"></div>
-<button>Préparer mon message</button>
-<div hidden id="result">
-<label>Message à transmettre<textarea id="message" readonly rows="6"></textarea></label>
-<button id="copy" type="button">Copier le message</button>
-<p id="status" aria-live="polite"></p>
-<a href="https://www.facebook.com/p/Yo-Multi-Services-61580093918606/" rel="noopener" target="_blank"><b>Ouvrir Facebook et coller le message ↗</b></a>
-</div>
-</form>
-</div>
+{{form}}
 </div>
 </section>

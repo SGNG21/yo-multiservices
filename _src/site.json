@@ -1,13 +1,30 @@
 {
-  "_a_completer": "url = nom de domaine définitif. telephone, email, ville, code_postal : laisser vide tant que non confirmés (ils n'apparaissent alors nulle part).",
+  "_a_completer": "url = nom de domaine définitif. ville, code_postal : laisser vide tant que non confirmés.",
   "url": "https://www.yo-multiservices.fr",
-  "name": "Yo Multi Services",
-  "description": "Entretien, nettoyage, petits travaux intérieurs et aménagement extérieur pour les particuliers dans l'Yonne (89).",
-  "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&h=630&q=80",
+  "name": "Yo Multi-Services",
+  "description": "Yo Multi-Services, paysagiste dans l'Yonne (89) : tonte, débroussaillage, taille de haies, élagage, abattage, nettoyage de terrasses, vide maison, montage de meubles, enlèvement de déchets verts.",
+  "image": "assets/img/flyer.jpg",
   "facebook": "https://www.facebook.com/p/Yo-Multi-Services-61580093918606/",
-  "telephone": "",
-  "email": "",
+  "telephone": "06 13 53 23 08",
+  "email": "yohannmichaut91@gmail.com",
   "ville": "",
   "code_postal": "",
-  "communes": ["Auxerre", "Sens", "Joigny", "Migennes", "Avallon", "Tonnerre", "Saint-Florentin", "Villeneuve-sur-Yonne", "Monéteau", "Appoigny", "Saint-Georges-sur-Baulche", "Chablis", "Toucy", "Pont-sur-Yonne", "Vermenton", "Saint-Fargeau"]
+  "communes": [
+    "Auxerre",
+    "Sens",
+    "Joigny",
+    "Migennes",
+    "Avallon",
+    "Tonnerre",
+    "Saint-Florentin",
+    "Villeneuve-sur-Yonne",
+    "Monéteau",
+    "Appoigny",
+    "Saint-Georges-sur-Baulche",
+    "Chablis",
+    "Toucy",
+    "Pont-sur-Yonne",
+    "Vermenton",
+    "Saint-Fargeau"
+  ]
 }

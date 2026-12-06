@@ -1,0 +1,1 @@
+Ouvrir index.html dans Chrome ou Firefox. Site statique multipage, images locales recadrées depuis captures Facebook. Formulaire mailto, pas de serveur. Zone géographique et mentions légales à confirmer. Logo typographique proposé, pas le fichier original. Aucun avis ni avant/après non vérifié. Remplacer les captures basse résolution par les originaux avant publication.

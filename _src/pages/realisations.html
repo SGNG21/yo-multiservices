@@ -1,8 +1,8 @@
 <!---
 {
- "title": "Réalisations et inspirations | Yo Multi Services",
- "description": "Inspirations pour l'entretien, les petits travaux et le jardin dans l'Yonne (89). Suivez les chantiers de Yo Multi Services sur Facebook.",
- "priority": "0.6",
+ "title": "Réalisations : jardins, haies, terrasses dans l'Yonne | Yo Multi-Services",
+ "description": "Photos de chantiers Yo Multi-Services dans l'Yonne (89) : taille de haies et d'arbustes, entretien de jardins, nettoyage de terrasses, montage de meubles.",
+ "priority": "0.7",
  "crumbs": [
   [
    "realisations.html",
@@ -11,30 +11,32 @@
  ]
 }
 --->
-<section class="section page-hero">
-<div class="wrap">
+<section class="section dark">
+<div class="wrap center">
 {{crumbs}}
-<span class="eyebrow">Galerie</span>
-<h1>Réalisations et inspirations</h1>
-<p class="lead">Galerie d’illustration : ces images ne représentent pas des chantiers réalisés par Yo Multi Services. Les vraies réalisations sont publiées sur notre page Facebook.</p>
+<div class="eyebrow">Portfolio</div>
+<h1>Nos réalisations dans l’Yonne</h1>
+<p class="intro">Haies, arbustes, jardins, terrasses et montage de meubles : des chantiers réalisés chez des particuliers. Plus de photos sur notre <a href="https://www.facebook.com/p/Yo-Multi-Services-61580093918606/" rel="noopener" target="_blank"><u>page Facebook</u></a>.</p>
+<div class="filters">
+<button class="active" onclick="filterPhotos(this,'all')">Tout</button>
+<button onclick="filterPhotos(this,'jardin')">Jardin</button>
+<button onclick="filterPhotos(this,'nettoyage')">Nettoyage</button>
+<button onclick="filterPhotos(this,'montage')">Montage</button>
 </div>
-</section>
-<section class="section band">
-<div class="wrap">
-<div class="grid">
-<article class="tile">
-<img alt="Nettoyage d’un intérieur" width="900" height="600" loading="lazy" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=900&amp;auto=format&amp;fit=crop">
-<div class="pad"><h3>Nettoyage &amp; entretien</h3><p>Ménage courant, remise en propreté, fin de bail, vitres, résidences secondaires.</p><a href="nettoyage.html"><b>Découvrir le service ↗</b></a></div>
-</article>
-<article class="tile">
-<img alt="Outils de bricolage" width="900" height="600" loading="lazy" src="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=900&amp;auto=format&amp;fit=crop">
-<div class="pad"><h3>Petits travaux intérieurs</h3><p>Montage de meubles, fixations, petites réparations, rafraîchissement de pièces.</p><a href="interieur.html"><b>Découvrir le service ↗</b></a></div>
-</article>
-<article class="tile">
-<img alt="Jardin entretenu" width="900" height="600" loading="lazy" src="https://images.unsplash.com/photo-1558904541-efa843a96f01?w=900&amp;auto=format&amp;fit=crop">
-<div class="pad"><h3>Aménagement extérieur</h3><p>Tonte, taille de haies, débroussaillage, nettoyage de terrasses, entretien saisonnier.</p><a href="exterieur.html"><b>Découvrir le service ↗</b></a></div>
-</article>
+<div class="gallery">
+<figure data-cat="jardin" tabindex="0" role="button" onclick="zoom(this)" onkeydown="if(event.key==='Enter')zoom(this)"><img src="assets/img/topiaire.jpg" alt="Taille d’arbuste – réalisation Yo Multi-Services dans l’Yonne" width="400" height="245" loading="lazy"><figcaption>Taille d’arbuste</figcaption></figure>
+<figure data-cat="jardin" tabindex="0" role="button" onclick="zoom(this)" onkeydown="if(event.key==='Enter')zoom(this)"><img src="assets/img/cloture.jpg" alt="Entretien de haie – réalisation Yo Multi-Services dans l’Yonne" width="400" height="245" loading="lazy"><figcaption>Entretien de haie</figcaption></figure>
+<figure data-cat="jardin" tabindex="0" role="button" onclick="zoom(this)" onkeydown="if(event.key==='Enter')zoom(this)"><img src="assets/img/jardin.jpg" alt="Jardin et allées – réalisation Yo Multi-Services dans l’Yonne" width="400" height="245" loading="lazy"><figcaption>Jardin et allées</figcaption></figure>
+<figure data-cat="nettoyage" tabindex="0" role="button" onclick="zoom(this)" onkeydown="if(event.key==='Enter')zoom(this)"><img src="assets/img/terrasse.jpg" alt="Nettoyage de terrasse – réalisation Yo Multi-Services dans l’Yonne" width="400" height="245" loading="lazy"><figcaption>Nettoyage de terrasse</figcaption></figure>
+<figure data-cat="jardin" tabindex="0" role="button" onclick="zoom(this)" onkeydown="if(event.key==='Enter')zoom(this)"><img src="assets/img/haie2.jpg" alt="Haie de jardin – réalisation Yo Multi-Services dans l’Yonne" width="400" height="245" loading="lazy"><figcaption>Haie de jardin</figcaption></figure>
+<figure data-cat="montage" tabindex="0" role="button" onclick="zoom(this)" onkeydown="if(event.key==='Enter')zoom(this)"><img src="assets/img/meuble.jpg" alt="Montage de rangement – réalisation Yo Multi-Services dans l’Yonne" width="400" height="245" loading="lazy"><figcaption>Montage de rangement</figcaption></figure>
+<figure data-cat="montage" tabindex="0" role="button" onclick="zoom(this)" onkeydown="if(event.key==='Enter')zoom(this)"><img src="assets/img/bureau.jpg" alt="Montage de bureau – réalisation Yo Multi-Services dans l’Yonne" width="400" height="245" loading="lazy"><figcaption>Montage de bureau</figcaption></figure>
+<figure data-cat="nettoyage" tabindex="0" role="button" onclick="zoom(this)" onkeydown="if(event.key==='Enter')zoom(this)"><img src="assets/img/cour.jpg" alt="Entretien de cour – réalisation Yo Multi-Services dans l’Yonne" width="400" height="245" loading="lazy"><figcaption>Entretien de cour</figcaption></figure>
+<figure data-cat="jardin" tabindex="0" role="button" onclick="zoom(this)" onkeydown="if(event.key==='Enter')zoom(this)"><img src="assets/img/arbuste.jpg" alt="Taille de végétaux – réalisation Yo Multi-Services dans l’Yonne" width="400" height="245" loading="lazy"><figcaption>Taille de végétaux</figcaption></figure>
+<figure data-cat="jardin" tabindex="0" role="button" onclick="zoom(this)" onkeydown="if(event.key==='Enter')zoom(this)"><img src="assets/img/haie.jpg" alt="Taille de haie – réalisation Yo Multi-Services dans l’Yonne" width="400" height="245" loading="lazy"><figcaption>Taille de haie</figcaption></figure>
+<figure data-cat="jardin" tabindex="0" role="button" onclick="zoom(this)" onkeydown="if(event.key==='Enter')zoom(this)"><img src="assets/img/allees.jpg" alt="Allées entretenues – réalisation Yo Multi-Services dans l’Yonne" width="400" height="245" loading="lazy"><figcaption>Allées entretenues</figcaption></figure>
+<figure data-cat="jardin" tabindex="0" role="button" onclick="zoom(this)" onkeydown="if(event.key==='Enter')zoom(this)"><img src="assets/img/arbre.jpg" alt="Entretien d’arbre – réalisation Yo Multi-Services dans l’Yonne" width="400" height="245" loading="lazy"><figcaption>Entretien d’arbre</figcaption></figure>
 </div>
-<p><a class="btn" href="https://www.facebook.com/p/Yo-Multi-Services-61580093918606/" rel="noopener" target="_blank">Voir les chantiers sur Facebook ↗</a></p>
+<dialog id="photo"><button onclick="this.parentElement.close()">Fermer ×</button><img alt=""></dialog>
 </div>
 </section>
