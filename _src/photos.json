@@ -1,0 +1,380 @@
+[
+ {
+  "slug": "taille-haie-taille-haie-thermique",
+  "cat": "taille",
+  "alt": "Taille d'une haie au taille-haie thermique par YO Multi-Services dans l'Yonne (89)",
+  "w": 768,
+  "h": 1024,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "haie-laurier-taillee-au-cordeau",
+  "cat": "taille",
+  "alt": "Haie de laurier taillée au cordeau dans un jardin de l'Yonne",
+  "w": 843,
+  "h": 632,
+  "sw": 420,
+  "sh": 315
+ },
+ {
+  "slug": "haie-taillee-le-long-dune-cloture",
+  "cat": "taille",
+  "alt": "Longue haie taillée droite le long d'un muret, chantier dans l'Yonne (89)",
+  "w": 843,
+  "h": 632,
+  "sw": 420,
+  "sh": 315
+ },
+ {
+  "slug": "haie-photinia-taillee-angle",
+  "cat": "taille",
+  "alt": "Haie de photinia taillée en angle droit, jardin de particulier dans l'Yonne",
+  "w": 843,
+  "h": 632,
+  "sw": 420,
+  "sh": 315
+ },
+ {
+  "slug": "haie-taillee-cabanon",
+  "cat": "taille",
+  "alt": "Haie taillée autour d'un abri de jardin, entretien de haie dans l'Yonne",
+  "w": 843,
+  "h": 632,
+  "sw": 420,
+  "sh": 315
+ },
+ {
+  "slug": "haie-taillee-terrasse",
+  "cat": "taille",
+  "alt": "Haie taillée au bord d'une terrasse, paysagiste dans l'Yonne",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "if-taille-en-boule",
+  "cat": "taille",
+  "alt": "If taillé en forme arrondie, taille d'arbuste dans l'Yonne (89)",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "laurier-taille-en-colonne",
+  "cat": "taille",
+  "alt": "Laurier taillé en colonne le long d'une allée gravillonnée",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "arbuste-taille-pelouse",
+  "cat": "taille",
+  "alt": "Arbuste taillé sur une pelouse, taille d'arbustes dans l'Yonne",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "massif-arbustes-taille",
+  "cat": "entretien",
+  "alt": "Massif d'arbustes taillé et bordure en pierre, entretien de jardin dans l'Yonne",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "haie-avant-taille",
+  "cat": "avant",
+  "alt": "Avant : haie envahissante le long d'un grillage, avant la taille",
+  "w": 843,
+  "h": 632,
+  "sw": 420,
+  "sh": 315
+ },
+ {
+  "slug": "haie-apres-taille",
+  "cat": "apres",
+  "alt": "Après : haie taillée droite et propre le long du grillage",
+  "w": 843,
+  "h": 632,
+  "sw": 420,
+  "sh": 315
+ },
+ {
+  "slug": "haie-grillage-avant",
+  "cat": "avant",
+  "alt": "Avant : haie et grillage envahis par la végétation",
+  "w": 843,
+  "h": 632,
+  "sw": 420,
+  "sh": 315
+ },
+ {
+  "slug": "haie-grillage-apres",
+  "cat": "apres",
+  "alt": "Après : haie de thuyas taillée nette le long de la clôture",
+  "w": 843,
+  "h": 632,
+  "sw": 420,
+  "sh": 315
+ },
+ {
+  "slug": "conifere-avant-taille",
+  "cat": "avant",
+  "alt": "Avant : conifère hirsute avant la taille, jardin dans l'Yonne",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "conifere-apres-taille",
+  "cat": "apres",
+  "alt": "Après : conifère taillé en forme régulière",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "tilleul-taille-en-tetard",
+  "cat": "elagage",
+  "alt": "Tilleul taillé en têtard après élagage dans un jardin de l'Yonne",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "arbre-etete-maison",
+  "cat": "elagage",
+  "alt": "Arbre étêté près d'une habitation, élagage sécurisé dans l'Yonne",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "elagage-arbre-echelle",
+  "cat": "elagage",
+  "alt": "Élagage d'un arbre à l'échelle, chantier d'élagage dans l'Yonne (89)",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "elagage-arbre-fruitier",
+  "cat": "elagage",
+  "alt": "Élagage d'un arbre au-dessus d'une haie, intervention à l'échelle",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "elagage-tilleul-echelle",
+  "cat": "elagage",
+  "alt": "Élagage d'un tilleul à l'échelle, paysagiste dans l'Yonne",
+  "w": 480,
+  "h": 853,
+  "sw": 420,
+  "sh": 746
+ },
+ {
+  "slug": "elagage-grand-arbre",
+  "cat": "elagage",
+  "alt": "Élagage d'un grand arbre en cours, YO Multi-Services Yonne",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "abattage-arbres-jardin",
+  "cat": "dechets",
+  "alt": "Abattage et coupe d'arbres dans un jardin, branches au sol avant évacuation",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "branchages-a-evacuer",
+  "cat": "dechets",
+  "alt": "Branchages coupés prêts à être évacués en déchèterie",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "tas-de-dechets-verts",
+  "cat": "dechets",
+  "alt": "Tas de déchets verts et branchages à enlever, Yonne (89)",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "pelouse-tondue-grand-terrain",
+  "cat": "tonte",
+  "alt": "Grand terrain tondu, tonte de pelouse dans l'Yonne",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "tonte-terrain-campagne",
+  "cat": "tonte",
+  "alt": "Terrain enherbé fraîchement tondu à la campagne, Yonne (89)",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "debroussaillage-talus",
+  "cat": "tonte",
+  "alt": "Débroussaillage d'un talus le long d'une maison",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "jardin-entretenu-abri-bois",
+  "cat": "entretien",
+  "alt": "Jardin entretenu avec pelouse tondue et abri en bois",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "allee-gravier-jardin-entretenu",
+  "cat": "entretien",
+  "alt": "Allée en gravier et pelouse entretenues, jardin dans l'Yonne",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "entretien-massif-escalier",
+  "cat": "entretien",
+  "alt": "Massif entretenu au pied d'un escalier extérieur",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "terrasse-nettoyee-haute-pression",
+  "cat": "nettoyage",
+  "alt": "Terrasse carrelée nettoyée au nettoyeur haute pression dans l'Yonne",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "nettoyage-terrasse-karcher",
+  "cat": "nettoyage",
+  "alt": "Nettoyage d'une terrasse au Kärcher, carrelage qui retrouve sa couleur",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "terrasse-maison-propre",
+  "cat": "nettoyage",
+  "alt": "Terrasse et marches propres après nettoyage, maison dans l'Yonne",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "cour-videe-debarras",
+  "cat": "debarras",
+  "alt": "Cour vidée et débarrassée, vide grange et évacuation dans l'Yonne",
+  "w": 843,
+  "h": 632,
+  "sw": 420,
+  "sh": 315
+ },
+ {
+  "slug": "terrain-debarrasse",
+  "cat": "debarras",
+  "alt": "Terrain débarrassé de ses encombrants, débarras dans l'Yonne",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "allee-degagee-debarras",
+  "cat": "debarras",
+  "alt": "Allée dégagée après débarras et évacuation des encombrants",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "montage-armoire-miroir",
+  "cat": "montage",
+  "alt": "Armoire à portes coulissantes montée par YO Multi-Services",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "montage-dressing-chambre",
+  "cat": "montage",
+  "alt": "Dressing monté dans une chambre, montage de meubles dans l'Yonne",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "montage-lit-chambre",
+  "cat": "montage",
+  "alt": "Lit monté avec son matelas, montage de meubles à domicile",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "montage-bureau-chaise",
+  "cat": "montage",
+  "alt": "Bureau et chaise montés, montage de meubles en kit dans l'Yonne",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ },
+ {
+  "slug": "montage-chaise-bureau",
+  "cat": "montage",
+  "alt": "Chaise de bureau assemblée dans une chambre",
+  "w": 640,
+  "h": 853,
+  "sw": 420,
+  "sh": 560
+ }
+]

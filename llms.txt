@@ -1,0 +1,39 @@
+# Yo Multi-Services
+
+> Yo Multi-Services (« YO Multi-Services Paysagiste ») est un paysagiste et prestataire multi-services à domicile dans l'Yonne (89, Bourgogne-Franche-Comté). Il intervient chez les particuliers pour la tonte, le débroussaillage, la taille de haies, l'élagage et l'abattage, le nettoyage de terrasses et d'allées, le vide maison / garage / grange, le montage de meubles et l'évacuation de déchets verts et de ferraille. Devis gratuit.
+
+- Téléphone : 06 13 53 23 08 (+33 6 13 53 23 08)
+- E-mail : yohannmichaut91@gmail.com
+- Zone : Yonne (89), notamment Auxerre, Sens, Joigny, Migennes, Avallon, Tonnerre, Saint-Florentin, Villeneuve-sur-Yonne, Monéteau, Appoigny
+- Tarifs : sur devis gratuit, selon la surface, les accès et le volume
+- Slogan : « L'excellence au service de vos espaces verts »
+- Facebook : https://www.facebook.com/p/Yo-Multi-Services-61580093918606/
+- Site : https://yo-multiservices.vercel.app/
+
+## Prestations
+- [Tonte & débroussaillage](https://yo-multiservices.vercel.app/tonte.html) : Entretien des pelouses, remise au propre des terrains et débroussaillage.
+- [Taille de haies & arbustes](https://yo-multiservices.vercel.app/taille.html) : Taille, mise en forme et entretien des haies, buissons et arbustes.
+- [Élagage & abattage](https://yo-multiservices.vercel.app/elagage.html) : Élagage, coupe et abattage d’arbres selon leur état et leurs accès.
+- [Nettoyage terrasses & allées](https://yo-multiservices.vercel.app/nettoyage.html) : Nettoyage haute pression des terrasses, allées, cours et extérieurs.
+- [Vide maison, garage & grange](https://yo-multiservices.vercel.app/debarras.html) : Débarras et évacuation de meubles, objets et encombrants, trajets en déchèterie compris.
+- [Montage de meubles](https://yo-multiservices.vercel.app/montage.html) : Assemblage et installation de meubles : armoires, lits, bureaux.
+- [Entretien des espaces verts](https://yo-multiservices.vercel.app/entretien.html) : Désherbage, nettoyage des massifs et entretien du jardin toute l’année.
+- [Évacuation de déchets verts](https://yo-multiservices.vercel.app/dechets.html) : Enlèvement des déchets verts et de la ferraille selon les conditions convenues.
+
+## Secteur d'intervention
+- [Toute l'Yonne (89)](https://yo-multiservices.vercel.app/zone.html)
+- [Paysagiste à Auxerre (89000)](https://yo-multiservices.vercel.app/paysagiste-auxerre.html)
+- [Paysagiste à Sens (89100)](https://yo-multiservices.vercel.app/paysagiste-sens.html)
+- [Paysagiste à Joigny (89300)](https://yo-multiservices.vercel.app/paysagiste-joigny.html)
+- [Paysagiste à Migennes (89400)](https://yo-multiservices.vercel.app/paysagiste-migennes.html)
+- [Paysagiste à Avallon (89200)](https://yo-multiservices.vercel.app/paysagiste-avallon.html)
+- [Paysagiste à Tonnerre (89700)](https://yo-multiservices.vercel.app/paysagiste-tonnerre.html)
+
+## Pages utiles
+- [Demande de devis gratuit](https://yo-multiservices.vercel.app/devis.html)
+- [Questions fréquentes](https://yo-multiservices.vercel.app/faq.html)
+- [Réalisations (photos de chantiers)](https://yo-multiservices.vercel.app/realisations.html)
+- [À propos](https://yo-multiservices.vercel.app/apropos.html)
+
+## Version complète
+- [llms-full.txt](https://yo-multiservices.vercel.app/llms-full.txt) : texte intégral des pages

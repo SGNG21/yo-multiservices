@@ -1,30 +1,52 @@
 #!/usr/bin/env python3
-"""Génère les pages HTML du site à partir de _src/pages/*.html.
+"""Génère le site statique à partir de _src/.
 
-Chaque fichier de _src/pages commence par un bloc de réglages entre
-<!--- et --->, au format JSON (titre, description, fil d'Ariane...).
-L'en-tête, le pied de page, les balises SEO, sitemap.xml et robots.txt
-sont communs et produits ici : on les modifie une seule fois.
+- _src/site.json : infos de l'entreprise (contact, prestations, villes, URL).
+- _src/pages/*.html : contenu de chaque page. En tête, un bloc <!--- {...} --->
+  en JSON : title, description, crumbs, summary (« En bref » pour les IA),
+  faq (questions/réponses, ajoutées en FAQPage), jsonld, priority, robots...
+- Ce script ajoute l'en-tête, le pied de page, les balises SEO, les données
+  structurées, et produit sitemap.xml, robots.txt, llms.txt et llms-full.txt.
 
 Usage : python3 _src/build.py   (depuis la racine du dépôt)
 """
 import json
 import re
 from datetime import date
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / "_src" / "pages"
 SITE = json.loads((ROOT / "_src" / "site.json").read_text(encoding="utf-8"))
 URL = SITE["url"].rstrip("/")
+TODAY = date.today().isoformat()
+SERVICES = [(s["slug"], s["name"]) for s in SITE["services"]]
+PHOTOS = {p["slug"]: p for p in json.loads((ROOT / "_src" / "photos.json").read_text(encoding="utf-8"))}
+CARD_PHOTO = {
+    "tonte": "pelouse-tondue-grand-terrain", "taille": "haie-laurier-taillee-au-cordeau",
+    "elagage": "elagage-arbre-echelle", "nettoyage": "terrasse-nettoyee-haute-pression",
+    "debarras": "cour-videe-debarras", "montage": "montage-armoire-miroir",
+    "entretien": "jardin-entretenu-abri-bois", "dechets": "tas-de-dechets-verts",
+}
+BA_PAIRS = [
+    ("haie-avant-taille", "haie-apres-taille", "Taille de haie le long d’un grillage", "taille"),
+    ("haie-grillage-avant", "haie-grillage-apres", "Haie de thuyas remise au carré", "taille"),
+    ("conifere-avant-taille", "conifere-apres-taille", "Taille d’un conifère", "taille"),
+]
 
 NAV = [
     ("index.html", "Accueil"),
-    ("services.html", "Services"),
+    ("services.html", "Prestations"),
     ("realisations.html", "Réalisations"),
     ("zone.html", "Secteur"),
     ("apropos.html", "À propos"),
+]
+
+AI_BOTS = [
+    "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+    "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot",
+    "Googlebot", "DuckAssistBot", "MistralAI-User", "CCBot",
 ]
 
 
@@ -36,64 +58,156 @@ def abs_url(u):
     return u if u.startswith("http") else f"{URL}/{u}"
 
 
+def tel_href():
+    return "tel:+33" + SITE["telephone"].replace(" ", "")[1:]
+
+
+def tel_intl():
+    return "+33 " + SITE["telephone"][1:]
+
+
+# ---------------------------------------------------------------- données structurées
+
 def business_ld():
     ld = {
         "@context": "https://schema.org",
         "@type": "HomeAndConstructionBusiness",
         "@id": URL + "/#entreprise",
         "name": SITE["name"],
+        "alternateName": ["YO Multi-Services Paysagiste", "Yo Multi Services"],
         "description": SITE["description"],
+        "slogan": "L'excellence au service de vos espaces verts",
         "url": URL + "/",
         "image": abs_url(SITE["image"]),
-        "logo": URL + "/assets/img/logo-blanc.png",
-        "slogan": "L'excellence au service de vos espaces verts",
-        "areaServed": [{"@type": "AdministrativeArea", "name": "Yonne (89)"}]
-        + [{"@type": "City", "name": c} for c in SITE["communes"]],
-        "sameAs": [SITE["facebook"]],
+        "logo": {"@type": "ImageObject", "url": URL + "/assets/img/logo-blanc.png", "width": 600, "height": 302},
+        "telephone": tel_intl(),
+        "email": SITE["email"],
+        "priceRange": "Sur devis gratuit",
+        "currenciesAccepted": "EUR",
         "knowsLanguage": "fr",
+        "knowsAbout": [
+            "Paysagisme", "Entretien de jardin", "Tonte de pelouse", "Débroussaillage", "Taille de haies",
+            "Élagage", "Abattage d'arbres", "Nettoyage haute pression", "Débarras", "Montage de meubles",
+            "Évacuation de déchets verts",
+        ],
+        "areaServed": [{"@type": "AdministrativeArea", "name": "Yonne (89)", "containedInPlace": {"@type": "AdministrativeArea", "name": "Bourgogne-Franche-Comté"}}]
+        + [{"@type": "City", "name": c} for c in SITE["communes"]],
+        "contactPoint": {
+            "@type": "ContactPoint", "telephone": tel_intl(), "email": SITE["email"],
+            "contactType": "customer service", "areaServed": "FR-89", "availableLanguage": "fr",
+        },
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog", "name": "Prestations Yo Multi-Services",
+            "itemListElement": [
+                {"@type": "Offer", "url": page_url(s["slug"] + ".html"), "description": "Devis gratuit",
+                 "itemOffered": {"@type": "Service", "name": s["name"], "description": s["short"].replace("’", "'")}}
+                for s in SITE["services"]
+            ],
+        },
+        "sameAs": [SITE["facebook"]],
     }
-    # Champs remplis seulement quand ils sont renseignés dans site.json
-    if SITE.get("telephone"):
-        ld["telephone"] = SITE["telephone"]
-    if SITE.get("email"):
-        ld["email"] = SITE["email"]
     if SITE.get("ville"):
         ld["address"] = {
-            "@type": "PostalAddress",
-            "addressLocality": SITE["ville"],
-            "postalCode": SITE.get("code_postal", ""),
-            "addressRegion": "Bourgogne-Franche-Comté",
-            "addressCountry": "FR",
+            "@type": "PostalAddress", "addressLocality": SITE["ville"], "postalCode": SITE.get("code_postal", ""),
+            "addressRegion": "Bourgogne-Franche-Comté", "addressCountry": "FR",
         }
     return ld
 
 
+def website_ld():
+    return {
+        "@context": "https://schema.org", "@type": "WebSite", "@id": URL + "/#site",
+        "url": URL + "/", "name": SITE["name"], "inLanguage": "fr-FR", "publisher": {"@id": URL + "/#entreprise"},
+    }
+
+
+def webpage_ld(path, meta):
+    return {
+        "@context": "https://schema.org", "@type": meta.get("pagetype", "WebPage"), "@id": page_url(path) + "#page",
+        "url": page_url(path), "name": unescape(meta["title"]), "description": meta["description"],
+        "inLanguage": "fr-FR", "isPartOf": {"@id": URL + "/#site"}, "about": {"@id": URL + "/#entreprise"},
+        "dateModified": TODAY,
+        "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".tldr", "h1"]},
+    }
+
+
 def breadcrumb_ld(crumbs):
     return {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
         "itemListElement": [
-            {"@type": "ListItem", "position": i + 1, "name": n, "item": page_url(p)}
-            for i, (p, n) in enumerate(crumbs)
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": page_url(p)} for i, (p, n) in enumerate(crumbs)
         ],
     }
 
 
-SERVICES = [
-    ("tonte", "Tonte & débroussaillage"),
-    ("taille", "Taille de haies & arbustes"),
-    ("elagage", "Élagage & abattage"),
-    ("nettoyage", "Nettoyage terrasses & allées"),
-    ("debarras", "Vide maison, garage & grange"),
-    ("montage", "Montage de meubles"),
-    ("entretien", "Entretien des espaces verts"),
-    ("dechets", "Évacuation de déchets verts"),
-]
+def faq_ld(faq):
+    return {
+        "@context": "https://schema.org", "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}}
+            for q, a in faq
+        ],
+    }
 
 
-def tel_href():
-    return "tel:+33" + SITE["telephone"].replace(" ", "")[1:]
+# ---------------------------------------------------------------- images
 
+def img(slug, sizes="(max-width: 700px) 100vw, 50vw", eager=False, alt=None):
+    p = PHOTOS[slug]
+    src = f"assets/img/chantiers/{slug}"
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<img src="{src}.webp" srcset="{src}-sm.webp {p["sw"]}w, {src}.webp {p["w"]}w" sizes="{sizes}" '
+            f'width="{p["w"]}" height="{p["h"]}" alt="{escape(alt if alt is not None else p["alt"])}" {load} decoding="async">')
+
+
+CARD_SIZES = "(max-width: 480px) 100vw, (max-width: 980px) 50vw, 300px"
+
+
+def cards(exclude=""):
+    out = []
+    for s in SITE["services"]:
+        if s["slug"] == exclude:
+            continue
+        out.append(f'<a class="card reveal" href="{s["slug"]}.html"><div class="ph">{img(CARD_PHOTO[s["slug"]], CARD_SIZES)}</div>'
+                   f'<div class="body"><h3>{escape(s["name"])}</h3><p>{s["short"]}</p><span class="more">Découvrir la prestation</span></div></a>')
+    return '<div class="grid">\n' + "\n".join(out) + "\n</div>"
+
+
+def gallery(slugs, filters=False):
+    items = []
+    for sl in slugs:
+        p = PHOTOS[sl]
+        cap = p["alt"].split(",")[0].split(" par YO")[0].replace("Avant : ", "").replace("Après : ", "")
+        items.append(f'<figure class="reveal" data-cat="{p["cat"]}"><button class="zoom" type="button" data-full="assets/img/chantiers/{sl}.webp" aria-label="Agrandir : {escape(cap)}">'
+                     f'{img(sl, "(max-width: 700px) 50vw, 400px")}</button><figcaption>{escape(cap)}</figcaption></figure>')
+    return '<div class="gallery">\n' + "\n".join(items) + '\n</div>\n<dialog id="photo" aria-label="Photo agrandie"><button type="button" class="close">Fermer ×</button><img alt=""></dialog>'
+
+
+def before_after(cat=None):
+    out = []
+    for a, b, title, c in BA_PAIRS:
+        if cat and c != cat:
+            continue
+        out.append(f'<figure class="ba reveal"><div class="ba-pair"><div><span class="tag">Avant</span>{img(a, "(max-width: 700px) 50vw, 300px")}</div>'
+                   f'<div><span class="tag after">Après</span>{img(b, "(max-width: 700px) 50vw, 300px")}</div></div><figcaption>{escape(title)}</figcaption></figure>')
+    return '<div class="ba-grid">' + "\n".join(out) + "</div>" if out else ""
+
+
+def villes_chips():
+    return '<ul class="chips">' + "".join(f'<li><a href="{v["slug"]}.html">{v["nom"]}</a></li>' for v in SITE["villes"]) + "".join(
+        f"<li>{c}</li>" for c in SITE["communes"] if c not in [v["nom"] for v in SITE["villes"]]) + "</ul>"
+
+
+def expand(body):
+    split = "(max-width: 850px) 100vw, 560px"
+    body = re.sub(r"\{\{img:([\w-]+)(\|eager)?\}\}", lambda m: img(m.group(1), split, eager=bool(m.group(2))), body)
+    body = re.sub(r"\{\{cards(?::([\w-]+))?\}\}", lambda m: cards(m.group(1) or ""), body)
+    body = re.sub(r"\{\{gallery:([^}]*)\}\}", lambda m: gallery(m.group(1).split(",")), body)
+    body = re.sub(r"\{\{ba(?::(\w+))?\}\}", lambda m: before_after(m.group(1)), body)
+    return body.replace("{{villes}}", villes_chips())
+
+
+# ---------------------------------------------------------------- blocs HTML
 
 def header(path):
     links = []
@@ -101,11 +215,11 @@ def header(path):
         cur = ' aria-current="page"' if href == path else ""
         links.append(f'<a href="{href}"{cur}>{label}</a>')
     return f"""<a class="skip" href="#contenu">Aller au contenu</a>
-<header>
+<header id="top">
 <nav class="wrap" aria-label="Navigation principale">
-<a class="brand" href="index.html" title="Yo Multi-Services, accueil"><img class="logo" src="assets/img/logo-header.png" alt="Yo Multi-Services, paysagiste" width="140" height="70"></a>
-<button class="mobile" onclick="document.querySelector('.links').classList.toggle('open')" aria-label="Ouvrir le menu">☰</button>
-<div class="links">
+<a class="brand" href="index.html" title="Yo Multi-Services, accueil"><img class="logo" src="assets/img/logo-header.webp" alt="Yo Multi-Services, paysagiste" width="140" height="70"></a>
+<button class="mobile" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">☰</button>
+<div class="links" id="menu">
 {chr(10).join(links)}
 <a class="btn" href="devis.html">Devis gratuit ↗</a>
 </div>
@@ -115,18 +229,24 @@ def header(path):
 
 def quote_form(selected=""):
     opts = "".join(
-        f'<option value="{k}"{" selected" if k == selected else ""}>{escape(n)}</option>' for k, n in SERVICES
+        f'<option value="{escape(n)}" data-k="{k}"{" selected" if k == selected else ""}>{escape(n)}</option>' for k, n in SERVICES
     )
-    return f"""<form class="form" id="quote">
-<h3>Demande de devis gratuit</h3>
-<label>Nom et prénom<input name="nom" required autocomplete="name"></label>
-<label>Téléphone<input name="tel" type="tel" required autocomplete="tel"></label>
+    return f"""<form class="form" id="quote" action="https://formsubmit.co/{SITE["email"]}" method="POST" enctype="multipart/form-data">
+<h2 class="form-title">Demande de devis gratuit</h2>
+<input type="hidden" name="_subject" value="Nouvelle demande de devis (site internet)">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="{URL}/merci.html">
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Nom et prénom<input name="Nom" required autocomplete="name"></label>
+<label>Téléphone<input name="Telephone" type="tel" required autocomplete="tel"></label>
 <label>Adresse e-mail<input name="email" type="email" autocomplete="email"></label>
-<label>Commune (Yonne)<input name="commune" required autocomplete="address-level2"></label>
-<label>Prestation<select name="service" required><option value="">Sélectionnez une prestation</option>{opts}<option value="autre">Autre demande</option></select></label>
-<label>Votre projet<textarea name="message" required placeholder="Surface, accès, besoins, disponibilités…"></textarea></label>
-<button>Préparer ma demande ↗</button>
-<small>Ce formulaire ouvre votre messagerie avec la demande prête à envoyer : ajoutez-y vos photos si besoin. Aucune donnée n’est enregistrée sur le site.</small>
+<label>Commune (Yonne)<input name="Commune" required autocomplete="address-level2"></label>
+<label>Prestation<select name="Prestation" required><option value="">Sélectionnez une prestation</option>{opts}<option value="Autre demande" data-k="autre">Autre demande</option></select></label>
+<label>Votre projet<textarea name="Projet" required placeholder="Surface, accès, besoins, disponibilités…"></textarea></label>
+<label class="file">Photos du jardin ou du chantier <span>(facultatif, 4 maximum)</span><input type="file" name="Photo" accept="image/*" multiple data-max="4"></label>
+<div class="previews" aria-live="polite"></div>
+<button type="submit">Envoyer ma demande ↗</button>
+<small>Votre demande et vos photos sont envoyées directement par e-mail à Yo Multi-Services. Les photos sont allégées automatiquement avant l’envoi. Rien n’est conservé sur ce site.</small>
 </form>"""
 
 
@@ -137,7 +257,7 @@ def contact_section():
 <div class="eyebrow">Parlons de votre projet</div>
 <h2>Un projet dans l’Yonne ?<br>Contactez-moi.</h2>
 <p>Expliquez votre besoin et votre commune, et recevez un devis gratuit et personnalisé.</p>
-<h3><a href="{tel_href()}">{SITE["telephone"]}</a></h3>
+<p class="big-tel"><a href="{tel_href()}">{SITE["telephone"]}</a></p>
 <a href="mailto:{SITE["email"]}">{SITE["email"]}</a>
 </div>
 {quote_form()}
@@ -145,28 +265,71 @@ def contact_section():
 </section>"""
 
 
-def footer():
-    communes = ", ".join(SITE["communes"][:8])
-    return f"""<footer class="footer">
-<div class="wrap">
-<div><b>YO MULTI-SERVICES</b><br>Paysagiste & multi-services dans l’Yonne (89)<br><i>L’excellence au service de vos espaces verts</i><small>{communes}… <a href="zone.html"><u>Secteur d’intervention</u></a></small></div>
-<div><a href="{tel_href()}">{SITE["telephone"]}</a><br><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></div>
-<div><a href="services.html">Prestations</a> · <a href="realisations.html">Réalisations</a><br><a href="faq.html">FAQ</a> · <a href="mentions.html">Mentions légales</a> · <a href="{SITE["facebook"]}" rel="noopener" target="_blank">Facebook ↗</a></div>
+def summary_block(text):
+    return f"""<section class="tldr-band" aria-label="En bref">
+<div class="wrap"><p class="tldr"><strong>En bref.</strong> {text}</p></div>
+</section>"""
+
+
+def faq_block(faq, title="Questions fréquentes"):
+    items = "\n".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq)
+    return f"""<section class="section faq-band">
+<div class="wrap prose">
+<div class="eyebrow">FAQ</div>
+<h2>{title}</h2>
+{items}
+<p class="faq-more"><a class="more" href="faq.html">Toutes les questions</a></p>
 </div>
-<div class="wrap"><small>© {date.today().year} Yo Multi-Services · Yonne (89)</small></div>
+</section>"""
+
+
+def footer():
+    services = "".join(f'<a href="{k}.html">{escape(n)}</a>' for k, n in SERVICES)
+    villes = "".join(f'<a href="{v["slug"]}.html">Paysagiste {v["nom"]}</a>' for v in SITE["villes"])
+    return f"""<footer class="footer">
+<div class="wrap foot-grid">
+<div>
+<img src="assets/img/logo-header.webp" alt="" width="140" height="70" loading="lazy" class="foot-logo">
+<p>Paysagiste & multi-services dans l’Yonne (89).<br><i>L’excellence au service de vos espaces verts.</i></p>
+<p><a href="{tel_href()}">{SITE["telephone"]}</a><br><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></p>
+</div>
+<div><b>Prestations</b>{services}</div>
+<div><b>Secteur</b>{villes}<a href="zone.html">Toute l’Yonne</a></div>
+<div><b>Infos</b><a href="realisations.html">Réalisations</a><a href="apropos.html">À propos</a><a href="faq.html">FAQ</a><a href="devis.html">Devis gratuit</a><a href="mentions.html">Mentions légales</a><a href="{SITE["facebook"]}" rel="noopener" target="_blank">Facebook ↗</a></div>
+</div>
+<div class="wrap foot-bottom"><small>© {date.today().year} Yo Multi-Services · Paysagiste et multi-services dans l’Yonne (89)</small></div>
 </footer>"""
 
 
-def render(src):
+# ---------------------------------------------------------------- page
+
+CSS = None
+
+
+def inline_css():
+    global CSS
+    if CSS is None:
+        raw = (ROOT / "assets" / "css" / "style.css").read_text(encoding="utf-8")
+        raw = re.sub(r"/\*.*?\*/", "", raw, flags=re.S)
+        raw = re.sub(r"\s*\n\s*", "", raw)
+        raw = re.sub(r"\s*([{};,>])\s*", r"\1", raw)
+        CSS = raw
+    return CSS
+
+
+def read_page(src):
     raw = src.read_text(encoding="utf-8")
     m = re.match(r"<!---(.*?)--->\s*", raw, re.S)
-    meta = json.loads(m.group(1))
-    body = raw[m.end():]
+    return json.loads(m.group(1)), raw[m.end():]
+
+
+def render(src):
+    meta, body = read_page(src)
     path = src.name
     canonical = page_url(path)
     crumbs = [("index.html", "Accueil")] + [tuple(c) for c in meta.get("crumbs", [])]
-    ld = [business_ld()] + meta.get("jsonld", [])
-    body = body.replace("{{form}}", quote_form(meta.get("service", "")))
+    ld = [business_ld(), website_ld(), webpage_ld(path, meta)] + meta.get("jsonld", [])
+    body = expand(body.replace("{{form}}", quote_form(meta.get("service", ""))))
     if len(crumbs) > 1:
         ld.append(breadcrumb_ld(crumbs))
         trail = "".join(
@@ -175,10 +338,16 @@ def render(src):
             for i, (p, n) in enumerate(crumbs)
         )
         body = body.replace("{{crumbs}}", f'<nav class="crumbs" aria-label="Fil d’Ariane"><ol>{trail}</ol></nav>')
+    if meta.get("summary"):
+        body = body.replace("</section>", "</section>\n" + summary_block(meta["summary"]), 1)
+    if meta.get("faq"):
+        ld.append(faq_ld(meta["faq"]))
+        block = faq_block(meta["faq"], meta.get("faq_title", "Questions fréquentes"))
+        body = body.replace("{{faq}}", block) if "{{faq}}" in body else body + "\n" + block
     image = abs_url(meta.get("image", SITE["image"]))
-    robots = meta.get("robots", "index,follow,max-image-preview:large")
-    scripts = "".join(f'\n<script src="{s}" defer></script>' for s in meta.get("scripts", []))
-    ld_json = json.dumps(ld if len(ld) > 1 else ld[0], ensure_ascii=False, indent=1)
+    robots = meta.get("robots", "index,follow,max-image-preview:large,max-snippet:-1")
+    preload = "".join(f'\n<link rel="preload" as="image" href="{p}" fetchpriority="high">' for p in meta.get("preload", []))
+    ld_json = json.dumps(ld, ensure_ascii=False, separators=(",", ":"))
     return f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -188,24 +357,27 @@ def render(src):
 <meta name="description" content="{escape(meta["description"])}">
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{canonical}">
+<link rel="alternate" type="text/plain" href="{URL}/llms.txt" title="Résumé du site pour les assistants IA">
 <meta name="geo.region" content="FR-89">
-<meta name="geo.placename" content="Yonne">
+<meta name="geo.placename" content="Yonne, Bourgogne-Franche-Comté">
+<meta name="author" content="Yo Multi-Services">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:site_name" content="Yo Multi Services">
+<meta property="og:site_name" content="Yo Multi-Services">
 <meta property="og:title" content="{escape(meta["title"])}">
 <meta property="og:description" content="{escape(meta["description"])}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo Yo Multi-Services, paysagiste dans l’Yonne">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#163b2e">
+<meta name="theme-color" content="#101a13">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css">
-<script type="application/ld+json">
-{ld_json}
-</script>{scripts}
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">{preload}
+<style>{inline_css()}</style>
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{ld_json}</script>
 </head>
 <body>
 {header(path)}
@@ -220,27 +392,78 @@ def render(src):
 """
 
 
+# ---------------------------------------------------------------- fichiers annexes
+
+def text_of(html):
+    t = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", html, flags=re.S)
+    t = re.sub(r"<[^>]+>", " ", t)
+    return re.sub(r"\s+", " ", unescape(t)).strip()
+
+
+def write_llms(pages):
+    s = SITE
+    services = "\n".join(f"- [{x['name']}]({page_url(x['slug'] + '.html')}) : {x['short']}" for x in s["services"])
+    villes = "\n".join(f"- [Paysagiste à {v['nom']} ({v['cp']})]({page_url(v['slug'] + '.html')})" for v in s["villes"])
+    head = f"""# Yo Multi-Services
+
+> Yo Multi-Services (« YO Multi-Services Paysagiste ») est un paysagiste et prestataire multi-services à domicile dans l'Yonne (89, Bourgogne-Franche-Comté). Il intervient chez les particuliers pour la tonte, le débroussaillage, la taille de haies, l'élagage et l'abattage, le nettoyage de terrasses et d'allées, le vide maison / garage / grange, le montage de meubles et l'évacuation de déchets verts et de ferraille. Devis gratuit.
+
+- Téléphone : {s['telephone']} ({tel_intl()})
+- E-mail : {s['email']}
+- Zone : Yonne (89), notamment {", ".join(s['communes'][:10])}
+- Tarifs : sur devis gratuit, selon la surface, les accès et le volume
+- Slogan : « L'excellence au service de vos espaces verts »
+- Facebook : {s['facebook']}
+- Site : {URL}/
+
+## Prestations
+{services}
+
+## Secteur d'intervention
+- [Toute l'Yonne (89)]({page_url('zone.html')})
+{villes}
+
+## Pages utiles
+- [Demande de devis gratuit]({page_url('devis.html')})
+- [Questions fréquentes]({page_url('faq.html')})
+- [Réalisations (photos de chantiers)]({page_url('realisations.html')})
+- [À propos]({page_url('apropos.html')})
+
+## Version complète
+- [llms-full.txt]({URL}/llms-full.txt) : texte intégral des pages
+"""
+    (ROOT / "llms.txt").write_text(head, encoding="utf-8")
+    full = [head, "\n---\n"]
+    for path, meta in pages:
+        html = (ROOT / path).read_text(encoding="utf-8")
+        main = re.search(r'<main id="contenu">(.*?)</main>', html, re.S).group(1)
+        main = re.sub(r'<section class="section contact".*?</section>', "", main, flags=re.S)
+        full.append(f"\n## {unescape(meta['title'])}\nURL : {page_url(path)}\n\n{text_of(main)}\n")
+    (ROOT / "llms-full.txt").write_text("".join(full), encoding="utf-8")
+
+
 def main():
-    built = []
+    pages = []
     for src in sorted(PAGES.glob("*.html")):
         (ROOT / src.name).write_text(render(src), encoding="utf-8")
-        meta = json.loads(re.match(r"<!---(.*?)--->", src.read_text(encoding="utf-8"), re.S).group(1))
+        meta, _ = read_page(src)
         if "noindex" not in meta.get("robots", ""):
-            built.append((src.name, meta.get("priority", "0.6")))
-    today = date.today().isoformat()
+            pages.append((src.name, meta))
     urls = "\n".join(
-        f"  <url><loc>{page_url(p)}</loc><lastmod>{today}</lastmod><priority>{pr}</priority></url>"
-        for p, pr in sorted(built, key=lambda x: (x[0] != "index.html", x[0]))
+        f"  <url><loc>{page_url(p)}</loc><lastmod>{TODAY}</lastmod><priority>{m.get('priority', '0.6')}</priority></url>"
+        for p, m in sorted(pages, key=lambda x: (x[0] != "index.html", x[0]))
     )
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n',
         encoding="utf-8",
     )
+    bots = "\n".join(f"User-agent: {b}\nAllow: /\n" for b in AI_BOTS)
     (ROOT / "robots.txt").write_text(
-        f"User-agent: *\nAllow: /\nDisallow: /maquette/\nDisallow: /_src/\n\nSitemap: {URL}/sitemap.xml\n",
+        f"# Moteurs de recherche et assistants IA bienvenus\n{bots}\nUser-agent: *\nAllow: /\nDisallow: /maquette/\nDisallow: /_src/\n\nSitemap: {URL}/sitemap.xml\n# Résumé pour les IA : {URL}/llms.txt\n",
         encoding="utf-8",
     )
-    print(f"{len(list(PAGES.glob('*.html')))} pages générées, {len(built)} dans le sitemap.")
+    write_llms(pages)
+    print(f"{len(list(PAGES.glob('*.html')))} pages générées, {len(pages)} dans le sitemap, llms.txt à jour.")
 
 
 if __name__ == "__main__":

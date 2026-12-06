@@ -26,5 +26,79 @@
     "Pont-sur-Yonne",
     "Vermenton",
     "Saint-Fargeau"
+  ],
+  "services": [
+    {
+      "slug": "tonte",
+      "name": "Tonte & débroussaillage",
+      "short": "Entretien des pelouses, remise au propre des terrains et débroussaillage."
+    },
+    {
+      "slug": "taille",
+      "name": "Taille de haies & arbustes",
+      "short": "Taille, mise en forme et entretien des haies, buissons et arbustes."
+    },
+    {
+      "slug": "elagage",
+      "name": "Élagage & abattage",
+      "short": "Élagage, coupe et abattage d’arbres selon leur état et leurs accès."
+    },
+    {
+      "slug": "nettoyage",
+      "name": "Nettoyage terrasses & allées",
+      "short": "Nettoyage haute pression des terrasses, allées, cours et extérieurs."
+    },
+    {
+      "slug": "debarras",
+      "name": "Vide maison, garage & grange",
+      "short": "Débarras et évacuation de meubles, objets et encombrants, trajets en déchèterie compris."
+    },
+    {
+      "slug": "montage",
+      "name": "Montage de meubles",
+      "short": "Assemblage et installation de meubles : armoires, lits, bureaux."
+    },
+    {
+      "slug": "entretien",
+      "name": "Entretien des espaces verts",
+      "short": "Désherbage, nettoyage des massifs et entretien du jardin toute l’année."
+    },
+    {
+      "slug": "dechets",
+      "name": "Évacuation de déchets verts",
+      "short": "Enlèvement des déchets verts et de la ferraille selon les conditions convenues."
+    }
+  ],
+  "villes": [
+    {
+      "slug": "paysagiste-auxerre",
+      "nom": "Auxerre",
+      "cp": "89000"
+    },
+    {
+      "slug": "paysagiste-sens",
+      "nom": "Sens",
+      "cp": "89100"
+    },
+    {
+      "slug": "paysagiste-joigny",
+      "nom": "Joigny",
+      "cp": "89300"
+    },
+    {
+      "slug": "paysagiste-migennes",
+      "nom": "Migennes",
+      "cp": "89400"
+    },
+    {
+      "slug": "paysagiste-avallon",
+      "nom": "Avallon",
+      "cp": "89200"
+    },
+    {
+      "slug": "paysagiste-tonnerre",
+      "nom": "Tonnerre",
+      "cp": "89700"
+    }
   ]
 }
