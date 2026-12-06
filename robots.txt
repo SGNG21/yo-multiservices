@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /maquette/
+Disallow: /_src/
+
+Sitemap: https://www.yo-multiservices.fr/sitemap.xml

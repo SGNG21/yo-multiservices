@@ -1,0 +1,46 @@
+<!---
+{
+ "title": "Demande de devis gratuit dans l'Yonne (89) | Yo Multi Services",
+ "description": "Demandez un devis pour du nettoyage, des petits travaux ou l'entretien de votre jardin dans l'Yonne (89). Quelques lignes suffisent.",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "devis.html",
+   "Demande de devis"
+  ]
+ ],
+ "scripts": [
+  "assets/js/devis.js"
+ ],
+ "footer_cta": false
+}
+--->
+<section class="section page-hero">
+<div class="wrap">
+{{crumbs}}
+<div class="split">
+<div>
+<span class="eyebrow">Devis · Yonne (89)</span>
+<h1>Demande de devis</h1>
+<p class="lead">Décrivez votre besoin et votre commune. Le formulaire prépare votre message : il vous suffit ensuite de nous l’envoyer sur Facebook.</p>
+<ul class="checks"><li>Nettoyage, petits travaux ou jardin</li><li>Une ou plusieurs prestations</li><li>Photos bienvenues</li></ul>
+<p><a class="btn secondary" href="https://www.facebook.com/p/Yo-Multi-Services-61580093918606/" rel="noopener" target="_blank">Ouvrir Facebook ↗</a></p>
+</div>
+<form class="tile pad" id="form">
+<label>Votre nom<input name="nom" autocomplete="name" required></label>
+<label>Commune (Yonne)<input name="ville" autocomplete="address-level2" required></label>
+<label>Prestation<select id="service" name="service"><option value="nettoyage">Nettoyage &amp; entretien</option><option value="interieur">Petits travaux intérieurs</option><option value="exterieur">Aménagement extérieur</option><option value="autre">Autre demande</option></select></label>
+<label>Votre projet<textarea name="projet" rows="4" required></textarea></label>
+<label>Photos (elles restent sur votre appareil : joignez-les dans Facebook)<input accept="image/*" id="photos" multiple type="file"></label>
+<div id="preview" aria-live="polite"></div>
+<button>Préparer mon message</button>
+<div hidden id="result">
+<label>Message à transmettre<textarea id="message" readonly rows="6"></textarea></label>
+<button id="copy" type="button">Copier le message</button>
+<p id="status" aria-live="polite"></p>
+<a href="https://www.facebook.com/p/Yo-Multi-Services-61580093918606/" rel="noopener" target="_blank"><b>Ouvrir Facebook et coller le message ↗</b></a>
+</div>
+</form>
+</div>
+</div>
+</section>
