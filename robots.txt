@@ -3,4 +3,4 @@ Allow: /
 Disallow: /maquette/
 Disallow: /_src/
 
-Sitemap: https://www.yo-multiservices.fr/sitemap.xml
+Sitemap: https://yo-multiservices.vercel.app/sitemap.xml

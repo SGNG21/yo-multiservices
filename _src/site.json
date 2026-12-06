@@ -1,6 +1,6 @@
 {
-  "_a_completer": "url = nom de domaine définitif. ville, code_postal : laisser vide tant que non confirmés.",
-  "url": "https://www.yo-multiservices.fr",
+  "_a_completer": "url = adresse publique actuelle (vercel.app) ; à remplacer par le nom de domaine définitif quand il sera acheté. ville, code_postal : laisser vide tant que non confirmés.",
+  "url": "https://yo-multiservices.vercel.app",
   "name": "Yo Multi-Services",
   "description": "Yo Multi-Services, paysagiste dans l'Yonne (89) : tonte, débroussaillage, taille de haies, élagage, abattage, nettoyage de terrasses, vide maison, montage de meubles, enlèvement de déchets verts.",
   "image": "assets/img/og-image.jpg",

@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.yo-multiservices.fr/</loc><lastmod>2026-12-06</lastmod><priority>1.0</priority></url>
-  <url><loc>https://www.yo-multiservices.fr/apropos.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://www.yo-multiservices.fr/debarras.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://www.yo-multiservices.fr/dechets.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://www.yo-multiservices.fr/devis.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.yo-multiservices.fr/elagage.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://www.yo-multiservices.fr/entretien.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://www.yo-multiservices.fr/faq.html</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
-  <url><loc>https://www.yo-multiservices.fr/montage.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://www.yo-multiservices.fr/nettoyage.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://www.yo-multiservices.fr/realisations.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://www.yo-multiservices.fr/services.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://www.yo-multiservices.fr/taille.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://www.yo-multiservices.fr/tonte.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://www.yo-multiservices.fr/zone.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yo-multiservices.vercel.app/</loc><lastmod>2026-12-06</lastmod><priority>1.0</priority></url>
+  <url><loc>https://yo-multiservices.vercel.app/apropos.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://yo-multiservices.vercel.app/debarras.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
+  <url><loc>https://yo-multiservices.vercel.app/dechets.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
+  <url><loc>https://yo-multiservices.vercel.app/devis.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yo-multiservices.vercel.app/elagage.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
+  <url><loc>https://yo-multiservices.vercel.app/entretien.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
+  <url><loc>https://yo-multiservices.vercel.app/faq.html</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
+  <url><loc>https://yo-multiservices.vercel.app/montage.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
+  <url><loc>https://yo-multiservices.vercel.app/nettoyage.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
+  <url><loc>https://yo-multiservices.vercel.app/realisations.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://yo-multiservices.vercel.app/services.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
+  <url><loc>https://yo-multiservices.vercel.app/taille.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
+  <url><loc>https://yo-multiservices.vercel.app/tonte.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
+  <url><loc>https://yo-multiservices.vercel.app/zone.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
 </urlset>

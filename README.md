@@ -22,7 +22,7 @@ Les fichiers `.html` à la racine sont **générés** : ne pas les modifier à l
 - Plus de `noindex` (sauf mentions légales et 404).
 
 ## À compléter avant la mise en ligne
-- `_src/site.json` : `url` (domaine définitif), `ville`, `code_postal`.
+- `_src/site.json` : `url` (actuellement yo-multiservices.vercel.app, à remplacer par le domaine définitif), `ville`, `code_postal`.
 - `_src/pages/mentions.html` : champs `[À COMPLÉTER]` (SIRET, adresse, hébergeur…).
 - Photos : captures Facebook (≈240 px) agrandies x2 et accentuées ; fond de l’accueil (`hero-bg.jpg`) volontairement flouté. À remplacer par les originaux quand disponibles (garder les mêmes noms de fichiers).
 - Logo officiel : `maquette/logo-officiel.png` (déclinaisons dans `assets/img/` : logo-header, logo-blanc, favicon, og-image).
