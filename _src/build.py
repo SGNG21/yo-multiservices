@@ -45,7 +45,7 @@ def business_ld():
         "description": SITE["description"],
         "url": URL + "/",
         "image": abs_url(SITE["image"]),
-        "logo": URL + "/assets/img/logo-badge.png",
+        "logo": URL + "/assets/img/logo-blanc.png",
         "slogan": "L'excellence au service de vos espaces verts",
         "areaServed": [{"@type": "AdministrativeArea", "name": "Yonne (89)"}]
         + [{"@type": "City", "name": c} for c in SITE["communes"]],
@@ -103,7 +103,7 @@ def header(path):
     return f"""<a class="skip" href="#contenu">Aller au contenu</a>
 <header>
 <nav class="wrap" aria-label="Navigation principale">
-<a class="brand" href="index.html" aria-label="Yo Multi-Services, accueil"><img class="logo" src="assets/img/logo-badge.png" alt="" width="58" height="58"><span>Yo Multi-Services<small class="tag">Paysagiste · Yonne</small></span></a>
+<a class="brand" href="index.html" title="Yo Multi-Services, accueil"><img class="logo" src="assets/img/logo-header.png" alt="Yo Multi-Services, paysagiste" width="140" height="70"></a>
 <button class="mobile" onclick="document.querySelector('.links').classList.toggle('open')" aria-label="Ouvrir le menu">☰</button>
 <div class="links">
 {chr(10).join(links)}
@@ -197,6 +197,7 @@ def render(src):
 <meta property="og:description" content="{escape(meta["description"])}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{image}">
+<meta property="og:image:alt" content="Logo Yo Multi-Services, paysagiste dans l’Yonne">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#163b2e">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">

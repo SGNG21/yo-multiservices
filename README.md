@@ -25,7 +25,7 @@ Les fichiers `.html` à la racine sont **générés** : ne pas les modifier à l
 - `_src/site.json` : `url` (domaine définitif), `ville`, `code_postal`.
 - `_src/pages/mentions.html` : champs `[À COMPLÉTER]` (SIRET, adresse, hébergeur…).
 - Remplacer les captures Facebook basse résolution (`assets/img/`) par les photos originales, surtout `haie3.jpg` (fond de l'accueil).
-- Fournir le logo original (le badge du flyer est utilisé en attendant).
+- Logo officiel : `maquette/logo-officiel.png` (déclinaisons dans `assets/img/` : logo-header, logo-blanc, favicon, og-image).
 - Valider les communes desservies.
 
 La maquette d'origine (fichier unique) est conservée dans `maquette/`.
