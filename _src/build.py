@@ -105,6 +105,18 @@ def business_ld():
             ],
         },
         "sameAs": [SITE["facebook"]],
+        "founder": {"@type": "Person", "name": SITE["dirigeant"]},
+        "foundingDate": SITE["creation"],
+        "legalName": SITE["dirigeant"] + " (Yo Multi-Services)",
+        "taxID": SITE["siren"],
+        "vatID": SITE["tva"],
+        "naics": "561730",
+        "isicV4": "8130",
+        "identifier": [
+            {"@type": "PropertyValue", "propertyID": "SIRET", "value": SITE["siret"]},
+            {"@type": "PropertyValue", "propertyID": "SIREN", "value": SITE["siren"]},
+            {"@type": "PropertyValue", "propertyID": "NAF", "value": SITE["naf"] + " " + SITE["naf_label"]},
+        ],
     }
     if SITE.get("ville"):
         ld["address"] = {
@@ -433,6 +445,7 @@ def write_llms(pages):
 
 > Yo Multi-Services (« YO Multi-Services Paysagiste ») est un paysagiste et prestataire multi-services à domicile dans l'Yonne (89, Bourgogne-Franche-Comté). Il intervient chez les particuliers pour la tonte, le débroussaillage, la taille de haies, l'élagage et l'abattage, le nettoyage de terrasses et d'allées, le vide maison / garage / grange, le montage de meubles et l'évacuation de déchets verts et de ferraille. Devis gratuit.
 
+- Entreprise : {s['dirigeant']}, entrepreneur individuel, SIRET {s['siret']}, code NAF {s['naf']} ({s['naf_label']}), créée le 5 mai 2026
 - Téléphone : {s['telephone']} ({tel_intl()})
 - E-mail : {s['email']}
 - Zone : Yonne (89), notamment {", ".join(s['communes'][:10])}

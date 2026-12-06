@@ -1,104 +1,112 @@
 {
-  "_a_completer": "url = adresse publique actuelle (vercel.app) ; à remplacer par le nom de domaine définitif quand il sera acheté. ville, code_postal : laisser vide tant que non confirmés.",
-  "url": "https://yo-multiservices.vercel.app",
-  "name": "Yo Multi-Services",
-  "description": "Yo Multi-Services, paysagiste dans l'Yonne (89) : tonte, débroussaillage, taille de haies, élagage, abattage, nettoyage de terrasses, vide maison, montage de meubles, enlèvement de déchets verts.",
-  "image": "assets/img/og-image.jpg",
-  "facebook": "https://www.facebook.com/p/Yo-Multi-Services-61580093918606/",
-  "telephone": "06 13 53 23 08",
-  "email": "yohannmichaut91@gmail.com",
-  "ville": "",
-  "code_postal": "",
-  "communes": [
-    "Auxerre",
-    "Sens",
-    "Joigny",
-    "Migennes",
-    "Avallon",
-    "Tonnerre",
-    "Saint-Florentin",
-    "Villeneuve-sur-Yonne",
-    "Monéteau",
-    "Appoigny",
-    "Saint-Georges-sur-Baulche",
-    "Chablis",
-    "Toucy",
-    "Pont-sur-Yonne",
-    "Vermenton",
-    "Saint-Fargeau"
-  ],
-  "services": [
-    {
-      "slug": "tonte",
-      "name": "Tonte & débroussaillage",
-      "short": "Entretien des pelouses, remise au propre des terrains et débroussaillage."
-    },
-    {
-      "slug": "taille",
-      "name": "Taille de haies & arbustes",
-      "short": "Taille, mise en forme et entretien des haies, buissons et arbustes."
-    },
-    {
-      "slug": "elagage",
-      "name": "Élagage & abattage",
-      "short": "Élagage, coupe et abattage d’arbres selon leur état et leurs accès."
-    },
-    {
-      "slug": "nettoyage",
-      "name": "Nettoyage terrasses & allées",
-      "short": "Nettoyage haute pression des terrasses, allées, cours et extérieurs."
-    },
-    {
-      "slug": "debarras",
-      "name": "Vide maison, garage & grange",
-      "short": "Débarras et évacuation de meubles, objets et encombrants, trajets en déchèterie compris."
-    },
-    {
-      "slug": "montage",
-      "name": "Montage de meubles",
-      "short": "Assemblage et installation de meubles : armoires, lits, bureaux."
-    },
-    {
-      "slug": "entretien",
-      "name": "Entretien des espaces verts",
-      "short": "Désherbage, nettoyage des massifs et entretien du jardin toute l’année."
-    },
-    {
-      "slug": "dechets",
-      "name": "Évacuation de déchets verts",
-      "short": "Enlèvement des déchets verts et de la ferraille selon les conditions convenues."
-    }
-  ],
-  "villes": [
-    {
-      "slug": "paysagiste-auxerre",
-      "nom": "Auxerre",
-      "cp": "89000"
-    },
-    {
-      "slug": "paysagiste-sens",
-      "nom": "Sens",
-      "cp": "89100"
-    },
-    {
-      "slug": "paysagiste-joigny",
-      "nom": "Joigny",
-      "cp": "89300"
-    },
-    {
-      "slug": "paysagiste-migennes",
-      "nom": "Migennes",
-      "cp": "89400"
-    },
-    {
-      "slug": "paysagiste-avallon",
-      "nom": "Avallon",
-      "cp": "89200"
-    },
-    {
-      "slug": "paysagiste-tonnerre",
-      "nom": "Tonnerre",
-      "cp": "89700"
-    }
-  ]
+ "_a_completer": "url = adresse publique actuelle (vercel.app) ; à remplacer par le nom de domaine définitif quand il sera acheté. ville, code_postal : laisser vide tant que non confirmés.",
+ "url": "https://yo-multiservices.vercel.app",
+ "name": "Yo Multi-Services",
+ "description": "Yo Multi-Services, paysagiste dans l'Yonne (89) : tonte, débroussaillage, taille de haies, élagage, abattage, nettoyage de terrasses, vide maison, montage de meubles, enlèvement de déchets verts.",
+ "image": "assets/img/og-image.jpg",
+ "facebook": "https://www.facebook.com/p/Yo-Multi-Services-61580093918606/",
+ "telephone": "06 13 53 23 08",
+ "email": "yohannmichaut91@gmail.com",
+ "ville": "",
+ "code_postal": "",
+ "communes": [
+  "Auxerre",
+  "Sens",
+  "Joigny",
+  "Migennes",
+  "Avallon",
+  "Tonnerre",
+  "Saint-Florentin",
+  "Villeneuve-sur-Yonne",
+  "Monéteau",
+  "Appoigny",
+  "Saint-Georges-sur-Baulche",
+  "Chablis",
+  "Toucy",
+  "Pont-sur-Yonne",
+  "Vermenton",
+  "Saint-Fargeau"
+ ],
+ "services": [
+  {
+   "slug": "tonte",
+   "name": "Tonte & débroussaillage",
+   "short": "Entretien des pelouses, remise au propre des terrains et débroussaillage."
+  },
+  {
+   "slug": "taille",
+   "name": "Taille de haies & arbustes",
+   "short": "Taille, mise en forme et entretien des haies, buissons et arbustes."
+  },
+  {
+   "slug": "elagage",
+   "name": "Élagage & abattage",
+   "short": "Élagage, coupe et abattage d’arbres selon leur état et leurs accès."
+  },
+  {
+   "slug": "nettoyage",
+   "name": "Nettoyage terrasses & allées",
+   "short": "Nettoyage haute pression des terrasses, allées, cours et extérieurs."
+  },
+  {
+   "slug": "debarras",
+   "name": "Vide maison, garage & grange",
+   "short": "Débarras et évacuation de meubles, objets et encombrants, trajets en déchèterie compris."
+  },
+  {
+   "slug": "montage",
+   "name": "Montage de meubles",
+   "short": "Assemblage et installation de meubles : armoires, lits, bureaux."
+  },
+  {
+   "slug": "entretien",
+   "name": "Entretien des espaces verts",
+   "short": "Désherbage, nettoyage des massifs et entretien du jardin toute l’année."
+  },
+  {
+   "slug": "dechets",
+   "name": "Évacuation de déchets verts",
+   "short": "Enlèvement des déchets verts et de la ferraille selon les conditions convenues."
+  }
+ ],
+ "villes": [
+  {
+   "slug": "paysagiste-auxerre",
+   "nom": "Auxerre",
+   "cp": "89000"
+  },
+  {
+   "slug": "paysagiste-sens",
+   "nom": "Sens",
+   "cp": "89100"
+  },
+  {
+   "slug": "paysagiste-joigny",
+   "nom": "Joigny",
+   "cp": "89300"
+  },
+  {
+   "slug": "paysagiste-migennes",
+   "nom": "Migennes",
+   "cp": "89400"
+  },
+  {
+   "slug": "paysagiste-avallon",
+   "nom": "Avallon",
+   "cp": "89200"
+  },
+  {
+   "slug": "paysagiste-tonnerre",
+   "nom": "Tonnerre",
+   "cp": "89700"
+  }
+ ],
+ "dirigeant": "Yohann Michaut",
+ "forme": "Entrepreneur individuel",
+ "siren": "104626627",
+ "siret": "10462662700012",
+ "tva": "FR18104626627",
+ "naf": "81.30Z",
+ "naf_label": "Services d'aménagement paysager",
+ "creation": "2026-05-05"
 }
